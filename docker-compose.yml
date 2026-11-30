@@ -91,7 +91,7 @@ services:
       # fresh checkout it does not. See the note under "apps" below.
       - ./keys:/keys:ro
     ports:
-      - "127.0.0.1:8082:8082"
+      - "0.0.0.0:8082:8082"
 
   order-service:
     build: ./order-service
@@ -111,7 +111,7 @@ services:
       # Read-only, same reasoning as product-service.
       - ./keys:/keys:ro
     ports:
-      - "127.0.0.1:8083:8083"
+      - "0.0.0.0:8083:8083"
 
 volumes:
   postgres-data:
