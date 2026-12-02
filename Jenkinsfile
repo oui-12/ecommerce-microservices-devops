@@ -35,6 +35,7 @@ pipeline {
       
          success {
              echo 'Build termine avec succes'
+         }
 
          failure {
              echo 'La pipeline a echoue'
