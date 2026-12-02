@@ -1,10 +1,16 @@
 pipeline {
     agent any
 
+    options {
+
+        skipDefaultCheckout()
+    }
+
     stages {
         stage('Checkout') {
             steps {
-                echo 'Code source recupere depuis GitHub'
+                echo 'Recuperaation du code source'
+                checkout scm
             }
         }
 
@@ -12,14 +18,26 @@ pipeline {
             agent {
                 docker {
                     image 'maven:3.9-eclipse-temurin-25'
+                    reuseNode true
                 }
             }
             steps {
-                echo 'Compilation des microservices avec Maven'
+                echo 'Verification de Java et Maven'
                 sh 'java -version'
                 sh 'mvn -version'
+                echo 'Compilation des microservices'
                 sh 'mvn clean package -DskipTests'
             }
         }
+     }
+
+     post {
+      
+         success {
+             echo 'Build termine avec succes'
+
+         failure {
+             echo 'La pipeline a echoue'
+         }
      }
 }
