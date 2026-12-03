@@ -18,6 +18,7 @@ pipeline {
             agent {
                 docker {
                     image 'maven:3.9-eclipse-temurin-25'
+                    args '-v maven-cache:/root/.m2'
                     reuseNode true
                 }
             }
