@@ -44,8 +44,8 @@ pipeline {
                  echo 'Publication des artifacts dans nexus'
                  sh 'mvn deploy -DskipTests'
              }
-     }
-
+         }
+    }
      post {
       
          success {
@@ -59,4 +59,4 @@ pipeline {
      }
 }
 
-}
+
