@@ -1,0 +1,116 @@
+2026-12-04 23:41:03.806292Z jdbc[22]: exception
+org.h2.jdbc.JdbcSQLTimeoutException: Timeout trying to lock table {0}; SQL statement:
+DELETE FROM aggregated_metrics
+    WHERE metric_name = ?
+      AND period_type = ?
+      AND node_id = ?
+      AND metric_date < ? [50200-240]
+2026-12-05 09:39:39.630228Z jdbc[31]: exception
+org.h2.jdbc.JdbcSQLTimeoutException: Timeout trying to lock table {0}; SQL statement:
+DELETE FROM aggregated_metrics
+    WHERE metric_name = ?
+      AND period_type = ?
+      AND node_id = ?
+      AND metric_date < ? [50200-240]
+2026-12-05 10:01:04.199807Z jdbc[33]: exception
+org.h2.jdbc.JdbcSQLTimeoutException: Timeout trying to lock table {0}; SQL statement:
+DELETE FROM aggregated_metrics
+    WHERE metric_name = ?
+      AND period_type = ?
+      AND node_id = ?
+      AND metric_date < ? [50200-240]
+2026-12-05 17:02:07.463808Z jdbc[62]: exception
+org.h2.jdbc.JdbcSQLTimeoutException: Timeout trying to lock table {0}; SQL statement:
+DELETE FROM aggregated_metrics
+    WHERE metric_name = ?
+      AND period_type = ?
+      AND node_id = ?
+      AND metric_date < ? [50200-240]
+2026-12-05 18:01:04.192795Z jdbc[76]: exception
+org.h2.jdbc.JdbcSQLTimeoutException: Timeout trying to lock table {0}; SQL statement:
+DELETE FROM aggregated_metrics
+    WHERE metric_name = ?
+      AND period_type = ?
+      AND node_id = ?
+      AND metric_date < ? [50200-240]
+2026-12-05 19:02:36.150941Z jdbc[6]: exception
+org.h2.jdbc.JdbcSQLTimeoutException: Timeout trying to lock table {0}; SQL statement:
+DELETE FROM aggregated_metrics
+    WHERE metric_name = ?
+      AND period_type = ?
+      AND node_id = ?
+      AND metric_date < ? [50200-240]
+2026-12-05 21:45:14.387893Z jdbc[16]: exception
+org.h2.jdbc.JdbcSQLTimeoutException: Timeout trying to lock table {0}; SQL statement:
+DELETE FROM aggregated_metrics
+    WHERE metric_name = ?
+      AND period_type = ?
+      AND node_id = ?
+      AND metric_date < ? [50200-240]
+2026-12-05 21:53:56.906458Z jdbc[14]: exception
+org.h2.jdbc.JdbcSQLNonTransientConnectionException: Database is already closed (to disable automatic closing at VM shutdown, add ";DB_CLOSE_ON_EXIT=FALSE" to the db URL) [90121-240]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:690)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.message.DbException.get(DbException.java:188)
+	at org.h2.jdbc.JdbcConnection.checkClosed(JdbcConnection.java:1418)
+	at org.h2.jdbc.JdbcConnection.clearWarnings(JdbcConnection.java:657)
+	at com.zaxxer.hikari.pool.ProxyConnection.close(ProxyConnection.java:267)
+	at org.sonatype.nexus.datastore.mybatis.MyBatisDataStore.executeH2Shutdown(MyBatisDataStore.java:379)
+	at org.sonatype.nexus.datastore.mybatis.MyBatisDataStore.doStop(MyBatisDataStore.java:333)
+	at org.sonatype.nexus.datastore.DataStoreSupport.shutdown_aroundBody0(DataStoreSupport.java:134)
+	at org.sonatype.nexus.datastore.DataStoreSupport$AjcClosure1.run(DataStoreSupport.java:1)
+	at org.aspectj.runtime.reflect.JoinPointImpl.proceed(JoinPointImpl.java:164)
+	at org.sonatype.nexus.common.stateguard.TransitionsAspect.lambda$0(TransitionsAspect.java:58)
+	at org.sonatype.nexus.common.stateguard.StateGuard$TransitionImpl.run(StateGuard.java:217)
+	at org.sonatype.nexus.common.stateguard.TransitionsAspect.aroundTransitionsMethod(TransitionsAspect.java:56)
+	at org.sonatype.nexus.datastore.DataStoreSupport.shutdown(DataStoreSupport.java:132)
+	at org.sonatype.nexus.datastore.internal.DataStoreManagerImpl.doStop(DataStoreManagerImpl.java:125)
+	at org.sonatype.nexus.common.stateguard.StateGuardLifecycleSupport.stop_aroundBody2(StateGuardLifecycleSupport.java:88)
+	at org.sonatype.nexus.common.stateguard.StateGuardLifecycleSupport$AjcClosure3.run(StateGuardLifecycleSupport.java:1)
+	at org.aspectj.runtime.reflect.JoinPointImpl.proceed(JoinPointImpl.java:164)
+	at org.sonatype.nexus.common.stateguard.TransitionsAspect.lambda$0(TransitionsAspect.java:58)
+	at org.sonatype.nexus.common.stateguard.StateGuard$TransitionImpl.run(StateGuard.java:217)
+	at org.sonatype.nexus.common.stateguard.TransitionsAspect.aroundTransitionsMethod(TransitionsAspect.java:56)
+	at org.sonatype.nexus.common.stateguard.StateGuardLifecycleSupport.stop(StateGuardLifecycleSupport.java:87)
+	at org.sonatype.nexus.extender.NexusLifecycleManager.stopComponent(NexusLifecycleManager.java:183)
+	at org.sonatype.nexus.extender.NexusLifecycleManager.to(NexusLifecycleManager.java:124)
+	at org.sonatype.nexus.extender.internal.NexusServletContextListener.moveToPhase(NexusServletContextListener.java:123)
+	at org.sonatype.nexus.extender.internal.NexusServletContextListener.contextDestroyed(NexusServletContextListener.java:94)
+	at org.eclipse.jetty.ee10.servlet.ServletContextHandler.callContextDestroyed(ServletContextHandler.java:1638)
+	at org.eclipse.jetty.ee10.servlet.ServletContextHandler.contextDestroyed(ServletContextHandler.java:528)
+	at org.eclipse.jetty.ee10.servlet.ServletHandler.doStop(ServletHandler.java:328)
+	at org.eclipse.jetty.util.component.AbstractLifeCycle.stop(AbstractLifeCycle.java:131)
+	at org.eclipse.jetty.util.component.ContainerLifeCycle.stop(ContainerLifeCycle.java:181)
+	at org.eclipse.jetty.util.component.ContainerLifeCycle.doStop(ContainerLifeCycle.java:203)
+	at org.eclipse.jetty.server.Handler$Abstract.doStop(Handler.java:553)
+	at org.eclipse.jetty.security.SecurityHandler.doStop(SecurityHandler.java:430)
+	at org.eclipse.jetty.ee10.servlet.security.ConstraintSecurityHandler.doStop(ConstraintSecurityHandler.java:427)
+	at org.eclipse.jetty.util.component.AbstractLifeCycle.stop(AbstractLifeCycle.java:131)
+	at org.eclipse.jetty.util.component.ContainerLifeCycle.stop(ContainerLifeCycle.java:181)
+	at org.eclipse.jetty.util.component.ContainerLifeCycle.doStop(ContainerLifeCycle.java:203)
+	at org.eclipse.jetty.session.AbstractSessionManager.doStop(AbstractSessionManager.java:1210)
+	at org.eclipse.jetty.util.component.AbstractLifeCycle.stop(AbstractLifeCycle.java:131)
+	at org.eclipse.jetty.util.component.ContainerLifeCycle.stop(ContainerLifeCycle.java:181)
+	at org.eclipse.jetty.util.component.ContainerLifeCycle.doStop(ContainerLifeCycle.java:203)
+	at org.eclipse.jetty.server.Handler$Abstract.doStop(Handler.java:553)
+	at org.eclipse.jetty.server.handler.ContextHandler.lambda$doStop$0(ContextHandler.java:985)
+	at org.eclipse.jetty.server.handler.ContextHandler$ScopedContext.call(ContextHandler.java:1659)
+	at org.eclipse.jetty.server.handler.ContextHandler.doStop(ContextHandler.java:985)
+	at org.eclipse.jetty.ee10.servlet.ServletContextHandler.stopContext(ServletContextHandler.java:1364)
+	at org.eclipse.jetty.ee10.webapp.WebAppContext.stopWebapp(WebAppContext.java:1444)
+	at org.eclipse.jetty.ee10.webapp.WebAppContext.stopContext(WebAppContext.java:1401)
+	at org.eclipse.jetty.ee10.servlet.ServletContextHandler.doStop(ServletContextHandler.java:1107)
+	at org.eclipse.jetty.util.component.AbstractLifeCycle.stop(AbstractLifeCycle.java:131)
+	at org.eclipse.jetty.util.component.ContainerLifeCycle.stop(ContainerLifeCycle.java:181)
+	at org.eclipse.jetty.util.component.ContainerLifeCycle.doStop(ContainerLifeCycle.java:203)
+	at org.eclipse.jetty.server.Handler$Abstract.doStop(Handler.java:553)
+	at io.dropwizard.metrics.jetty12.AbstractInstrumentedHandler.doStop(AbstractInstrumentedHandler.java:275)
+	at org.eclipse.jetty.util.component.AbstractLifeCycle.stop(AbstractLifeCycle.java:131)
+	at org.eclipse.jetty.util.component.ContainerLifeCycle.stop(ContainerLifeCycle.java:181)
+	at org.eclipse.jetty.util.component.ContainerLifeCycle.doStop(ContainerLifeCycle.java:203)
+	at org.eclipse.jetty.server.Handler$Abstract.doStop(Handler.java:553)
+	at org.eclipse.jetty.server.Server.doStop(Server.java:738)
+	at org.eclipse.jetty.util.component.AbstractLifeCycle.stop(AbstractLifeCycle.java:131)
+	at org.eclipse.jetty.util.thread.ShutdownThread.run(ShutdownThread.java:139)

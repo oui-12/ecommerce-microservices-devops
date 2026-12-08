@@ -170,4 +170,10 @@
             </plugin>
         </plugins>
     </build>
+               <distributionManagement>
+                   <snapshotRepository>
+                       <id>ecommerce-snapshots</id>
+                       <url>http://localhost:8085/repository/ecommerce-snapshots/</url>
+                   </snapshotRepository>
+               </distributionManagement>
 </project>

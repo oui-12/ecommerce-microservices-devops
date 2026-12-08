@@ -30,6 +30,20 @@ pipeline {
                 sh 'mvn clean package -DskipTests'
             }
         }
+
+        stage('Deploy to Nexus') {
+            agent {
+                docker {
+                    image 'maven:3.9-eclipse-temurin-25'
+                    args '-v maven-cache:/root/.m2'
+                    reuseNode true
+                }
+             }
+
+             steps {
+                 echo 'Publication des artifacts dans nexus'
+                 sh 'mvn deploy -DskipTests'
+             }
      }
 
      post {
