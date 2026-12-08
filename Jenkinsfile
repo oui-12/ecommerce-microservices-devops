@@ -57,4 +57,3 @@ pipeline {
              echo 'La pipeline a echoue'
          }
      }
-}
