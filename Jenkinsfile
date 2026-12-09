@@ -63,10 +63,21 @@ pipeline {
       </servers>
   </settings>
   EOF
+                                echo "===== ETAPE 2 : Verification du fichier ====="
 
-                                mvn -s settings-temp.xml deploy -DskipTests
+                                test -s settings-temp.xml || exit 1
+                                echo "settings-temp.xml cree"
+
+                                echo "===== ETAPE 3 : Publication Maven ====="
+
+                                mvn -B -s settings-temp.xml deploy -DskipTests
                                 RESULT=$?
+
                                 rm -f settings-temp.xml
+
+                                echo "===== RESULTAT MAVEN : $RESULT ====="
+
+
                                 exit $RESULT
 
                             '''
