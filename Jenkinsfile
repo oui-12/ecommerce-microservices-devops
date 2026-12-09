@@ -41,12 +41,44 @@ pipeline {
              }
 
              steps {
-                 echo 'Publication des artifacts dans nexus'
-                 sh 'mvn deploy -DskipTests'
+                 echo 'Publication des artifacts dans Nexus'
+
+                 withCredentials([usernamePassword(
+                     credentialsId: 'nexus-credentials',
+                     usernameVariable: 'NEXUS_USER',
+                     passwordVariable: 'NEXUS_PASSWORD'
+                 )]) {
+                     sh '''
+                         set +x
+                         umask 077
+
+                          cat > settings-temp.xml <<EOF
+  <settings>
+      <servers>
+          <server>
+              <id>ecommerce-snapshots</id>
+              <username>${NEXUS_USER}</username>
+              <password>${NEXUS_PASSWORD}</password>
+          </server>
+      </servers>
+  </settings>
+  EOF
+
+                                mvn -s settings-temp.xml deploy -DskipTests
+                                RESULT=$?
+                                rm -f settings-temp.xml
+                                exit $RESULT
+
+                            '''
+                 }
+                 
              }
+
          }
+
     }
-     post {
+
+    post {
       
          success {
              archiveArtifacts artifacts: '**/target/*.jar'
