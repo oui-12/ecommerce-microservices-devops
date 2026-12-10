@@ -62,7 +62,7 @@ pipeline {
           </server>
       </servers>
   </settings>
-  EOF
+EOF
                                 echo "===== ETAPE 2 : Verification du fichier ====="
 
                                 test -s settings-temp.xml || exit 1
